@@ -40,4 +40,19 @@ public class ProprietarioController {
     }
 
 
-}
+    @PutMapping("/{proprietarioId}")
+    public ResponseEntity<Proprietario> atualizar(@RequestBody Proprietario proprietario, @PathVariable Long proprietarioId) {
+        if (!proprietarioRepository.existsById(proprietarioId)) {
+            return ResponseEntity.notFound().build();
+        }
+
+        proprietario.setId(proprietarioId);
+        Proprietario proprietarioAtualizado = proprietarioRepository.save(proprietario);
+
+        return ResponseEntity.ok(proprietarioAtualizado);
+    }
+
+    }
+
+
+
