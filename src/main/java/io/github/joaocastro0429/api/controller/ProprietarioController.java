@@ -4,12 +4,11 @@ import io.github.joaocastro0429.domain.model.Proprietario;
 import io.github.joaocastro0429.domain.repository.ProprietarioRepository;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.Arrays;
 import java.util.List;
@@ -21,7 +20,7 @@ public class ProprietarioController {
     //private EntityManager manager;
 
     private final ProprietarioRepository proprietarioRepository;
-    @GetMapping("/proprietarios")
+    @GetMapping
     public List<Proprietario> getProprietario(){
 
         return proprietarioRepository.findAll();
@@ -32,6 +31,12 @@ public class ProprietarioController {
         return proprietarioRepository.findById(proprietarioId)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public Proprietario adcionar(@Valid @RequestBody Proprietario proprietario){
+        return proprietarioRepository.save(proprietario);
     }
 
 
